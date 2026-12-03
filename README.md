@@ -1,22 +1,51 @@
 <div align="center">
 
-<img src="assets/logo.svg" alt="Projects at Scaler logo" width="120" />
+<table>
+<tr>
+<td width="170" align="center"><img src="assets/mascot.svg" width="140" alt="Cartoon orange notebook wearing a graduation cap, with a ten badge, holding a pencil."></td>
+<td>
+<h1>Projects at Scaler</h1>
+<b>Ten applied ML case studies: regression, classification, clustering,</b><br>
+<b>recommenders, RAG and computer vision.</b>
+</td>
+</tr>
+</table>
 
-# Projects at Scaler
+<p align="center">
+<a href="#quickstart"><img src="https://img.shields.io/badge/QUICK_START-RUN_IT-22C55E?style=for-the-badge&labelColor=0D1117" alt="QUICK START: RUN IT"></a>
+<a href="#features"><img src="https://img.shields.io/badge/CASE_STUDIES-10-F97316?style=for-the-badge&labelColor=0D1117" alt="CASE STUDIES: 10"></a>
+<img src="https://img.shields.io/badge/PYTHON-3.10%2B-3776AB?style=for-the-badge&labelColor=0D1117" alt="PYTHON: 3.10+">
+<a href="#results"><img src="https://img.shields.io/badge/BEST_R2_%28CO2%29-0.9952-16A34A?style=for-the-badge&labelColor=0D1117" alt="BEST R2 (CO2): 0.9952"></a>
+<img src="https://img.shields.io/badge/STACK-JUPYTER_%2B_SCIKIT--LEARN-F37626?style=for-the-badge&labelColor=0D1117" alt="STACK: JUPYTER + SCIKIT-LEARN">
+</p>
+<p align="center">
+<img src="https://img.shields.io/badge/Jupyter-F37626?style=flat&logo=jupyter&logoColor=white" alt="Jupyter">
+<img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikitlearn&logoColor=white" alt="scikit-learn">
+<img src="https://img.shields.io/badge/TensorFlow-FF6F00?style=flat&logo=tensorflow&logoColor=white" alt="TensorFlow">
+<img src="https://img.shields.io/badge/YOLOv8-00B8D9?style=flat" alt="YOLOv8">
+<img src="https://img.shields.io/badge/Milvus-00A1EA?style=flat" alt="Milvus">
+<img src="https://img.shields.io/badge/XGBoost-1A8CFF?style=flat" alt="XGBoost">
+</p>
+<!-- LIVE_DEMO -->
 
-**Ten applied ML and data-science case studies from the Scaler AI/ML programme: regression, classification, clustering, recommenders, RAG and computer vision.**
+<img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&color=22C55E&background=0D1117&width=600&center=true&vCenter=true&lines=jupyter+lab" alt="Animated terminal line typing: jupyter lab">
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Jupyter](https://img.shields.io/badge/Jupyter-Notebooks-F37626?logo=jupyter&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-Keras-FF6F00?logo=tensorflow&logoColor=white)
-![YOLOv8](https://img.shields.io/badge/YOLOv8-Ultralytics-00FFFF)
+<img src="assets/story.svg" width="100%" alt="Comic strip: a notebook mascot faces ten messy datasets, follows a clean-EDA-features-CV workflow, and the best result is a Random Forest with R2 0.9952 on CO2 emission.">
 
 [Features](#features) · [Architecture](#architecture) · [Quickstart](#quickstart) · [Results](#results) · [Roadmap](#roadmap)
 
 <img src="assets/banner.svg" alt="Projects at Scaler: problem, clean and EDA, features, model with cross-validation, held-out test. Best result: Random Forest R2 0.9952 on CO2 emission." width="900">
 
 </div>
+
+## 📰 News
+
+- **2026-12-03**: Illustrated README: mascot, comic strip and badge grid.
+- **2026-12-03**: README with per-project results, requirements and gitignore (PR #1).
+- **2026-06-30**: README updates.
+- **2026-03-05**: Street View Privacy Protection case study added; large run artifacts removed.
+- **2025-12-04**: Repository created with the first case-study uploads.
+
 
 > These are coursework case studies. Problem statements and datasets belong to Scaler; they are shared here as learning work, not production systems.
 
