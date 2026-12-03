@@ -1,10 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Projects at Scaler">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e293b"/></linearGradient>
-<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
-<rect width="1280" height="640" fill="url(#bg)"/>
-<circle cx="1120" cy="80" r="260" fill="#4f46e5" opacity="0.15"/><circle cx="1200" cy="620" r="200" fill="#7c3aed" opacity="0.15"/>
-<g transform="translate(120 192) scale(2)"><rect width="128" height="128" rx="28" fill="url(#g)"/><g fill="#ffffff"><rect x="30" y="68" width="14" height="30" rx="3"/><rect x="57" y="52" width="14" height="46" rx="3"/><rect x="84" y="34" width="14" height="64" rx="3"/></g><path d="M30 50 L57 36 L78 44 L100 22" fill="none" stroke="#fbbf24" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="440" y="300" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="68" font-weight="700" fill="#f8fafc">Projects at Scaler</text>
-<text x="440" y="370" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" fill="#cbd5e1">Ten applied ML case studies</text>
-<rect x="440" y="404" width="160" height="6" rx="3" fill="#fbbf24"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="t d">
+<title id="t">Projects at Scaler</title><desc id="d">Projects at Scaler: problem, clean and EDA, features, model with cross-validation, held-out test. Best result: Random Forest R2 0.9952 on CO2 emission.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e293b"/></linearGradient><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+<rect width="1200" height="600" fill="url(#bg)"/>
+<circle cx="1100" cy="60" r="240" fill="#4f46e5" opacity="0.12"/><circle cx="1180" cy="580" r="190" fill="#4f46e5" opacity="0.10"/>
+<g transform="translate(64 56) scale(1.0)">
+
+<rect width="128" height="128" rx="28" fill="url(#lg)"/>
+<g fill="#ffffff"><rect x="30" y="68" width="14" height="30" rx="3"/><rect x="57" y="52" width="14" height="46" rx="3"/><rect x="84" y="34" width="14" height="64" rx="3"/></g><path d="M30 50 L57 36 L78 44 L100 22" fill="none" stroke="#fbbf24" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="212" y="126" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="56" font-weight="700" fill="#f8fafc">Projects at Scaler</text>
+<text x="212" y="172" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#cbd5e1">Ten applied ML and data-science case studies</text>
+<rect x="64.0" y="262" width="179.2" height="96" rx="14" fill="#ffffff" fill-opacity="0.08" stroke="#afabf3" stroke-width="2"/>
+<circle cx="68.0" cy="262" r="15" fill="#afabf3"/><text x="68.0" y="268" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">1</text>
+<text x="153.6" y="305" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#f8fafc">Problem</text>
+<text x="153.6" y="334" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#cbd5e1">and dataset</text>
+<path d="M251.2 310 h24 m-10 -9 l10 9 l-10 9" fill="none" stroke="#afabf3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="287.2" y="262" width="179.2" height="96" rx="14" fill="#ffffff" fill-opacity="0.08" stroke="#afabf3" stroke-width="2"/>
+<circle cx="291.2" cy="262" r="15" fill="#afabf3"/><text x="291.2" y="268" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">2</text>
+<text x="376.8" y="305" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#f8fafc">Clean + EDA</text>
+<text x="376.8" y="334" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#cbd5e1">explore</text>
+<path d="M474.4 310 h24 m-10 -9 l10 9 l-10 9" fill="none" stroke="#afabf3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="510.4" y="262" width="179.2" height="96" rx="14" fill="#ffffff" fill-opacity="0.08" stroke="#afabf3" stroke-width="2"/>
+<circle cx="514.4" cy="262" r="15" fill="#afabf3"/><text x="514.4" y="268" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">3</text>
+<text x="600.0" y="305" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#f8fafc">Features</text>
+<text x="600.0" y="334" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#cbd5e1">engineer</text>
+<path d="M697.6 310 h24 m-10 -9 l10 9 l-10 9" fill="none" stroke="#afabf3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="733.6" y="262" width="179.2" height="96" rx="14" fill="#ffffff" fill-opacity="0.08" stroke="#afabf3" stroke-width="2"/>
+<circle cx="737.6" cy="262" r="15" fill="#afabf3"/><text x="737.6" y="268" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">4</text>
+<text x="823.2" y="305" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#f8fafc">Model + CV</text>
+<text x="823.2" y="334" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#cbd5e1">select</text>
+<path d="M920.8 310 h24 m-10 -9 l10 9 l-10 9" fill="none" stroke="#afabf3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="956.8" y="262" width="179.2" height="96" rx="14" fill="#ffffff" fill-opacity="0.08" stroke="#afabf3" stroke-width="2"/>
+<circle cx="960.8" cy="262" r="15" fill="#afabf3"/><text x="960.8" y="268" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">5</text>
+<text x="1046.4" y="305" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#f8fafc">Held-out test</text>
+<text x="1046.4" y="334" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#cbd5e1">evaluate</text>
+<rect x="64" y="402" width="1072" height="144" rx="18" fill="#ffffff" fill-opacity="0.07"/><rect x="64" y="402" width="8" height="144" rx="4" fill="#afabf3"/>
+<text x="104" y="490" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="54" font-weight="700" fill="#afabf3">R² 0.9952</text>
+<text x="500" y="464" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" fill="#f1f5f9">CO2 emission regression: Random Forest, best of four</text>
+<text x="500" y="502" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" fill="#f1f5f9">models on the held-out test set (notebook output)</text>
 </svg>

@@ -14,6 +14,8 @@
 
 [Features](#features) · [Architecture](#architecture) · [Quickstart](#quickstart) · [Results](#results) · [Roadmap](#roadmap)
 
+<img src="assets/banner.svg" alt="Projects at Scaler: problem, clean and EDA, features, model with cross-validation, held-out test. Best result: Random Forest R2 0.9952 on CO2 emission." width="900">
+
 </div>
 
 > These are coursework case studies. Problem statements and datasets belong to Scaler; they are shared here as learning work, not production systems.
