@@ -1,0 +1,27 @@
+# Dependencies for running the original notebooks (heavy: TensorFlow, PyTorch, Ultralytics). The app uses requirements.txt.
+numpy
+pandas
+scipy
+scikit-learn
+statsmodels
+xgboost
+lightgbm
+matplotlib
+seaborn
+yellowbrick
+kneed
+mlxtend
+imbalanced-learn
+wordcloud
+nltk
+spacy
+docx2txt
+tensorflow
+ultralytics
+opencv-python
+sentence-transformers
+pymilvus
+datasets
+transformers
+torch
+jupyterlab

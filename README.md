@@ -49,10 +49,87 @@
 
 > These are coursework case studies. Problem statements and datasets belong to Scaler; they are shared here as learning work, not production systems.
 
+## Case Study Lab (Streamlit app)
+
+**Problem.** The repo holds ten coursework case studies as notebooks and PDFs, which are hard to explore
+and easy to over-trust. **Case Study Lab** turns them into one multipage hub for analysts, students and
+reviewers: filter the data, see the key charts, check held-out model metrics and read insights computed
+live. Where a notebook's headline score is misleading, the page says so and shows a corrected number.
+
+### Case study index
+
+| Case study | Question | Technique | App page |
+|---|---|---|---|
+| CO2 Emission | Which vehicle specs drive CO2, and can we predict it? | EDA, VIF, Linear/Ridge/Lasso/Random Forest | **CO2 Emissions** (interactive) |
+| YouTube Shorts Performance | What drives engagement, and is it predictable before publishing? | Engagement tertiles, Logistic/Random Forest | **YouTube Shorts** (interactive) |
+| Ad Targeting Optimization | Which user segments exist and do they differ in CTR? | One-hot + PCA + K-Means (notebook adds an autoencoder) | **Ad Targeting** (interactive) |
+| Hidden Country Segments | Which countries need development aid most? | Scaling, PCA, K-Means, hierarchical, DBSCAN | **Country Segments** (interactive) |
+| IPL Business Case | How do teams, toss and venues shape results; can matches be predicted? | Descriptive analytics, logistic win model | **IPL Analytics** (interactive, data fetched at runtime) |
+| Ad Click Prediction | Will a user click an ad impression? | SMOTE, LR/DT/RF/GBM/XGBoost | Ad Click Prediction (summary; train file missing) |
+| Amazon Product Recommendation | What should be recommended to new and returning users? | Content-based, collaborative, hybrid | Amazon Recommender (summary; `amazon.csv` missing) |
+| Domain-Specific RAG | Can an assistant answer Hugging Face docs questions with retrieved context? | Chunking, BGE embeddings, Milvus, LLM | RAG Pipeline (summary; see limitations) |
+| Street View License Plates | Can plates be detected and blurred automatically? | YOLOv8-S detection + selective blur | License Plate Blurring (summary; images missing) |
+| Text Mining (campaign text) | How is raw campaign text cleaned and vectorised? | NLTK/spaCy preprocessing, TF-IDF | Text Mining (summary; input .docx missing) |
+
+### How it works
+
+- `streamlit_app.py` is a thin entry point (`st.navigation`). `views/` holds the page UIs and `lab/` holds
+  the importable logic (loading, filters, insights, models). `lab/catalog.py` is the inventory that drives
+  the home page and the summary pages.
+- Models are trained on first use and cached. Every model page shows a train/test split, and where relevant
+  cross-validation on the training split only; model choice never uses the test split.
+- No LLM or API key is used anywhere. The RAG notebook is summarised rather than wired up: a working
+  pipeline needs the full docs dataset, an embedding model, a vector database and an LLM key, which is not
+  small, and a half-working page would be worse than an honest summary.
+
+### Metrics shown in the app, and what they were measured on
+
+| Page | Metric | Measured on |
+|---|---|---|
+| CO2 | Random Forest R2 0.993, MAE 2.7 g/km, RMSE 4.9 g/km (with fuel consumption); R2 0.946, MAE 10.0 g/km (design-stage, no fuel consumption) | 20% held-out vehicles (1,257 of 6,282 after de-duplication) |
+| YouTube Shorts | Features known before publishing: CV macro-F1 0.30 (Logistic) and 0.28 (Random Forest) against a chance level of 0.33; the notebook's feature set reaches test accuracy 0.93-0.98 | 5-fold CV on 240 Shorts; stratified test split of 60 Shorts (one standard error about 6 points) |
+| Ad Targeting | Silhouette about 0.13 at K=3; held-out CTR lift from targeting the top segment +2.7 points (standard error 1.3) | In-sample for silhouette; 30% held-out users for CTR (7,147 users after de-duplication) |
+| Country Segments | K-Means silhouette 0.33 (K=5, 5 PCA components), hierarchical 0.32 | In-sample (clustering has no held-out set) |
+| IPL | Win model accuracy 46.5%, ROC AUC 0.46 vs 52.1% majority baseline; rolling backtest 46.7% vs 48.8% | Seasons 2023-2024 (144 matches), training on earlier seasons; backtest over 2020-2024 |
+
+Two findings worth knowing:
+
+- **YouTube Shorts leakage.** The notebook's 0.95 accuracy uses likes, comments, shares and views as
+  features, while the target is defined from exactly those columns. Without them the model is at chance.
+- **Ad CTR is inflated by duplicates.** 2,853 of the 10,000 ad rows are exact duplicates and skew toward
+  clicks; the app removes them (CTR 51.0% instead of 65%).
+
+### Limitations
+
+- The IPL CSV is not in the repo (the notebook downloads it from a public URL). The page downloads it once
+  at runtime with a 30 s timeout and caches it in `.cache/`; if the download fails it shows the error and
+  offers a file upload. The file is match-level, so there is no ball-by-ball player analytics.
+- The CO2 app drops the high-cardinality `Model` column the notebook keeps (about 2,000 near-unique names).
+- The ad-targeting autoencoder from the notebook is not reproduced (it needs TensorFlow).
+- Summary pages only describe notebooks; none of the missing datasets were recreated.
+- Small data (300 Shorts, 167 countries) means wide uncertainty; metrics are labelled accordingly.
+
+### Run locally
+
+```bash
+python -m venv .venv && source .venv/bin/activate     # Python 3.13
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+Tests: `pip install -r requirements-dev.txt && pytest` (logic tests plus an `AppTest` smoke test per page;
+no network or LLM needed).
+
+### Deploy (Streamlit Community Cloud)
+
+Create an app on [share.streamlit.io](https://share.streamlit.io) from this repo with main file
+`streamlit_app.py`. Dependencies come from `requirements.txt` (CPU-only). No secrets are needed.
+The first CO2 model training takes about 20 s per variant.
+
 ## Features
 
 - Ten case studies covering regression, classification, clustering, recommenders, RAG and object detection
-- Every result below is copied from an executed notebook output
+- Every result in the gallery below is copied from an executed notebook output; the app section above reports its own, separately labelled metrics
 
 Project gallery:
 
@@ -92,19 +169,19 @@ See the "Key result" column in the gallery above; nothing is reported that is no
 
 ## Tech stack
 
-pandas, NumPy, scikit-learn, XGBoost, LightGBM, statsmodels, TensorFlow/Keras, yellowbrick, mlxtend, NLTK, spaCy, sentence-transformers, Milvus, Ultralytics YOLOv8, matplotlib, seaborn.
+Streamlit and Plotly (app); pandas, NumPy, scikit-learn, XGBoost, LightGBM, statsmodels, TensorFlow/Keras, yellowbrick, mlxtend, NLTK, spaCy, sentence-transformers, Milvus, Ultralytics YOLOv8, matplotlib, seaborn.
 
-## Quickstart
+## Quickstart (notebooks)
 
 ```bash
 git clone https://github.com/RijulBhardwaj/Projects-At-Scaler.git
 cd Projects-At-Scaler
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r requirements-notebooks.txt
 jupyter lab
 ```
 
-Open any notebook under `Projects at Scaler/`. The notebooks were written for Google Colab and read CSVs via `files.upload()` or a path; adjust the path to the CSV in the same folder when running locally.
+Open any notebook under `Projects at Scaler/`. The notebooks were written for Google Colab and read CSVs via `files.upload()` or a path; adjust the path to the CSV in the same folder when running locally. To run the app instead, see "Run locally" above.
 
 ## Known gaps
 
