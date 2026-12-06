@@ -27,6 +27,10 @@
 <img src="https://img.shields.io/badge/XGBoost-1A8CFF?style=flat" alt="XGBoost">
 </p>
 <!-- LIVE_DEMO -->
+<p align="center">
+<a href="https://github.com/RijulBhardwaj/projects-at-scaler/actions/workflows/ci.yml"><img src="https://github.com/RijulBhardwaj/projects-at-scaler/actions/workflows/ci.yml/badge.svg?branch=ccr-89469e25-qxfhkm" alt="CI"></a>
+<a href="https://share.streamlit.io/deploy?repository=RijulBhardwaj/projects-at-scaler&branch=ccr-89469e25-qxfhkm&mainModule=streamlit_app.py"><img src="https://static.streamlit.io/badges/streamlit_badge_black_white.svg" alt="Deploy to Streamlit"></a>
+</p>
 
 <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&color=22C55E&background=0D1117&width=600&center=true&vCenter=true&lines=jupyter+lab" alt="Animated terminal line typing: jupyter lab">
 
@@ -50,6 +54,28 @@
 > These are coursework case studies. Problem statements and datasets belong to Scaler; they are shared here as learning work, not production systems.
 
 ## Case Study Lab (Streamlit app)
+
+| Home | CO2 model (held-out) |
+|---|---|
+| ![Home](docs/screenshots/home.png) | ![CO2 model tab](docs/screenshots/co2-model.png) |
+| **Country segments** | **YouTube Shorts (leakage check)** |
+| ![Country segments](docs/screenshots/countries.png) | ![Shorts model tab](docs/screenshots/shorts-model.png) |
+
+### Quick start
+
+```bash
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+pip install -r requirements-dev.txt && pytest
+```
+
+### Deploy
+
+One tap: [Deploy to Streamlit](https://share.streamlit.io/deploy?repository=RijulBhardwaj/projects-at-scaler&branch=ccr-89469e25-qxfhkm&mainModule=streamlit_app.py) (main file `streamlit_app.py`, Python 3.13, `packages.txt` installs `libgl1`). Optional secrets: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` (RAG answers only).
+
+### Tests
+
+`pytest` runs 50 tests (logic tests plus an `AppTest` smoke test per page; no network or LLM needed), all passing locally; `ruff check .` is clean. CI runs both on every push and pull request.
 
 **Problem.** The repo holds ten coursework case studies as notebooks and PDFs, which are hard to explore
 and easy to over-trust. **Case Study Lab** turns them into one multipage hub for analysts, students and
@@ -82,7 +108,7 @@ live. Where a notebook's headline score is misleading, the page says so and show
   only if you paste your own Anthropic (default `claude-sonnet-5-5`, cheap `claude-haiku-5-5`) or OpenAI key in the
   sidebar (or set `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` in Streamlit secrets). Keys are never stored.
 
-### Metrics shown in the app, and what they were measured on
+### Metrics
 
 | Page | Metric | Measured on |
 |---|---|---|
@@ -123,7 +149,7 @@ Two findings worth knowing:
 - An e-commerce analyst: cold-start and returning-user recommendations with an honest held-out comparison.
 - A student or reviewer: ask questions of the case-study documents and see the cited passages.
 
-### Run locally
+### Run locally (details)
 
 ```bash
 python -m venv .venv && source .venv/bin/activate     # Python 3.13
@@ -209,3 +235,7 @@ Open any notebook under `Projects at Scaler/`. The notebooks were written for Go
 - Add the missing Ad Click Prediction notebook and the completed RAG notebook
 - Parameterise dataset paths so notebooks run locally without edits
 - Record mAP for the YOLOv8s model
+
+## Data & licences
+
+Datasets are downloaded at runtime and never committed (see Limitations for per-source licences). Problem statements and datasets belong to Scaler. Code has no licence file yet.
