@@ -44,6 +44,8 @@
 
 ## 📰 News
 
+**Live app:** [https://rijulbhardwaj-projects-at-scaler-streamlit-app-ccr-89469-x2bld2.streamlit.app/](https://rijulbhardwaj-projects-at-scaler-streamlit-app-ccr-89469-x2bld2.streamlit.app/)
+
 - **2026-12-03**: Illustrated README: mascot, comic strip and badge grid.
 - **2026-12-03**: README with per-project results, requirements and gitignore (PR #1).
 - **2026-06-30**: README updates.
