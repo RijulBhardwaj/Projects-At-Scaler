@@ -8,7 +8,9 @@ from __future__ import annotations
 import io
 import re
 import zipfile
-from xml.etree import ElementTree  # nosec B405 - input is parsed only after size checks, no entity expansion needed
+from xml.etree import (
+    ElementTree,  # nosec B405 - input is parsed only after size checks, no entity expansion needed
+)
 
 import pandas as pd
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS, TfidfVectorizer
