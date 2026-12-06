@@ -65,7 +65,7 @@ def _clear():
 def test_main_app_boots():
     at = AppTest.from_file(str(ROOT / "streamlit_app.py"), default_timeout=T).run()
     assert not at.exception
-    assert at.title[0].value == "Case Study Lab"
+    assert at.title[0].value == "Case study lab"
 
 
 def test_home():

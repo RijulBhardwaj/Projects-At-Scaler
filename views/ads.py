@@ -66,9 +66,9 @@ def render():
         st.dataframe(prof.style.format({"CTR": "{:.1%}", "Median age": "{:.0f}"}), hide_index=True,
                      width="stretch")
         a, b = st.columns(2)
-        a.plotly_chart(px.line(sil, x="k", y="Silhouette", markers=True, title="Silhouette by K"),
+        a.plotly_chart(px.line(sil, x="k", y="Silhouette", markers=True),
                        width="stretch")
-        b.plotly_chart(px.line(sil, x="k", y="Inertia", markers=True, title="Elbow (inertia) by K"),
+        b.plotly_chart(px.line(sil, x="k", y="Inertia", markers=True),
                        width="stretch")
     with t2:
         for pair in (("device_type", "ad_position"), ("time_of_day", "browsing_history")):
@@ -79,8 +79,7 @@ def render():
                                         labels={"mean": "CTR"}, title=f"CTR by {name}"), width="stretch")
         g = f.dropna(subset=["age"]).assign(band=lambda x: (x.age // 10 * 10).astype(int))
         g = g.groupby("band")["click"].mean().reset_index()
-        st.plotly_chart(px.bar(g, x="band", y="click", labels={"band": "Age band", "click": "CTR"},
-                               title="CTR by age band"), width="stretch")
+        st.plotly_chart(px.bar(g, x="band", y="click", labels={"band": "Age band", "click": "CTR"}), width="stretch")
     with t3:
         st.markdown(f"Segments were fit on a random 70% of users and then applied to the other "
                     f"{hold['n_test']:,} users (30%). If CTR differences are real they should persist there.")

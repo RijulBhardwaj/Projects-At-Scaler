@@ -6,9 +6,9 @@ from lab.paths import PROJECTS
 
 
 def render():
-    st.title("Case Study Lab")
+    st.title("Case study lab")
     st.markdown(
-        "Ten applied-ML case studies from *Projects at Scaler*, turned into one hub. Cases whose data is in "
+        "Ten applied-ML case studies from *Projects at Scaler*. Cases whose data is in "
         "the repo are **interactive**: filter the data, see the key charts, check held-out model metrics "
         "and read insights computed live. The rest have a clean notebook summary that says exactly what "
         "is missing.")

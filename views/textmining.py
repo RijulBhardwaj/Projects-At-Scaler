@@ -42,7 +42,7 @@ def render():
     st.caption("Cleaning: lower-case, drop URLs, keep alphabetic tokens of 3+ letters, remove scikit-learn's English "
                "stop-words. (The notebook uses NLTK/spaCy; this runs without model downloads.)")
     top = textmine.top_terms(text, st.slider("Top terms", 5, 40, 20))
-    st.plotly_chart(px.bar(top, x="Count", y="Term", orientation="h", title="Most frequent terms after cleaning")
+    st.plotly_chart(px.bar(top, x="Count", y="Term", orientation="h")
                     .update_yaxes(categoryorder="total ascending"), width="stretch")
     if len(corpus) >= 2:
         st.subheader("What makes each document distinctive (TF-IDF)")

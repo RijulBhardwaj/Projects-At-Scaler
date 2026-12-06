@@ -131,12 +131,11 @@ def render():
     t1, t2, t3, t4 = st.tabs(["Teams", "Toss & venues", "Players", "Model (held-out)"])
     with t1:
         tt = model.team_table(f)
-        st.plotly_chart(px.bar(tt, x="Win %", y="Team", orientation="h", hover_data=["Played", "Titles"],
-                               title="Win rate by team (decided matches)")
+        st.plotly_chart(px.bar(tt, x="Win %", y="Team", orientation="h", hover_data=["Played", "Titles"])
                         .update_yaxes(categoryorder="total ascending"), width="stretch")
         st.dataframe(tt.style.format({"Win %": "{:.1%}"}), hide_index=True, width="stretch")
         per = (model.decided(f).groupby("season").size().reset_index(name="Decided matches"))
-        st.plotly_chart(px.bar(per, x="season", y="Decided matches", title="Decided matches per season"),
+        st.plotly_chart(px.bar(per, x="season", y="Decided matches"),
                         width="stretch")
     with t2:
         ts = model.toss_stats(f)
@@ -147,8 +146,7 @@ def render():
         if vt.empty:
             st.info("No venue has that many matches under the current filters.")
         else:
-            st.plotly_chart(px.bar(vt, x="Bat-first win %", y="venue", orientation="h", hover_data=["Matches"],
-                                   title="Win rate of the team batting first, by venue")
+            st.plotly_chart(px.bar(vt, x="Bat-first win %", y="venue", orientation="h", hover_data=["Matches"])
                             .add_vline(x=0.5, line_dash="dash").update_yaxes(categoryorder="total ascending"),
                             width="stretch")
             st.caption("Above the dashed 50% line, defending a total has worked better at that venue; below it, "
@@ -156,7 +154,7 @@ def render():
     with t3:
         top = st.slider("Players to show", 5, 30, 15)
         pl = model.potm_leaders(f, top)
-        st.plotly_chart(px.bar(pl, x="Awards", y="Player", orientation="h", title="Player of the Match awards")
+        st.plotly_chart(px.bar(pl, x="Awards", y="Player", orientation="h")
                         .update_yaxes(categoryorder="total ascending"), width="stretch")
         st.caption("This file is match-level: it has no ball-by-ball batting or bowling data, so player "
                    "analytics here are limited to Player of the Match.")

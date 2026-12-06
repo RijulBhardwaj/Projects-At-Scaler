@@ -42,15 +42,13 @@ def render():
         order = ["Low", "Medium", "High"]
         a.plotly_chart(px.histogram(f, x="performance", category_orders={"performance": order},
                                     title="Performance tier (tertiles of engagement rate)"), width="stretch")
-        b.plotly_chart(px.box(f, x="category", y="engagement_rate", title="Engagement rate by category"),
+        b.plotly_chart(px.box(f, x="category", y="engagement_rate"),
                        width="stretch")
         hour = f.groupby("upload_hour")["engagement_rate"].median().reset_index()
         a, b = st.columns(2)
-        a.plotly_chart(px.line(hour, x="upload_hour", y="engagement_rate", markers=True,
-                               title="Median engagement by upload hour"), width="stretch")
+        a.plotly_chart(px.line(hour, x="upload_hour", y="engagement_rate", markers=True), width="stretch")
         b.plotly_chart(px.scatter(f, render_mode="svg", x="duration_sec", y="engagement_rate", color="performance",
-                                  category_orders={"performance": order}, opacity=0.7,
-                                  title="Duration vs engagement"), width="stretch")
+                                  category_orders={"performance": order}, opacity=0.7), width="stretch")
         st.caption("Titles in this dataset are placeholders (\"Short Video #N\"), so title features carry "
                    "no information and are not used.")
 
@@ -87,7 +85,6 @@ def render():
         hour_v = c[3].slider("Upload hour", 0, 23, 18)
         proba = sh.predict_proba(pre, category=cat, duration_sec=dur_v, hashtags_count=tags,
                                  upload_hour=hour_v)
-        st.plotly_chart(px.bar(x=list(proba), y=list(proba.values()), labels={"x": "Tier", "y": "Probability"},
-                               title="Predicted engagement tier"), width="stretch")
+        st.plotly_chart(px.bar(x=list(proba), y=list(proba.values()), labels={"x": "Tier", "y": "Probability"}), width="stretch")
         st.warning("Treat this as a demonstration. Held-out and cross-validated scores are close to chance, "
                    "so these probabilities should not drive publishing decisions.")

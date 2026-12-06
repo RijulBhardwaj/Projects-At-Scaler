@@ -48,8 +48,7 @@ def render():
     t1, t2, t3 = st.tabs(["Map & groups", "Why scaling + PCA", "Algorithm comparison"])
     with t1:
         st.plotly_chart(px.choropleth(f, locations="country", locationmode="country names", color="Group",
-                                      hover_name="country", hover_data={feat: True},
-                                      title="Country groups"), width="stretch")
+                                      hover_name="country", hover_data={feat: True}), width="stretch")
         prof = cn.profile(df, labels).rename(index=names).rename(columns=cn.LABELS)
         st.dataframe(prof, width="stretch")
         st.markdown("**Countries ranked on the selected variable**")
@@ -65,14 +64,11 @@ def render():
                     f"**{top2.sum():.1%}** of the total raw variance, so distance-based clustering would "
                     "ignore life expectancy, mortality and the rest.")
         st.plotly_chart(px.bar(x=[cn.LABELS[i] for i in share.index], y=share.values,
-                               labels={"x": "", "y": "Share of raw variance"},
-                               title="Raw variance share by feature"), width="stretch")
+                               labels={"x": "", "y": "Share of raw variance"}), width="stretch")
         cum = pd.DataFrame({"Components": range(1, len(fit.explained) + 1),
                             "Cumulative explained variance": fit.explained.cumsum()})
-        st.plotly_chart(px.line(cum, x="Components", y="Cumulative explained variance", markers=True,
-                                title="PCA: cumulative explained variance"), width="stretch")
-        st.plotly_chart(px.line(fit.sil_by_k, x="k", y="Silhouette", markers=True,
-                                title="K-Means silhouette by K"), width="stretch")
+        st.plotly_chart(px.line(cum, x="Components", y="Cumulative explained variance", markers=True), width="stretch")
+        st.plotly_chart(px.line(fit.sil_by_k, x="k", y="Silhouette", markers=True), width="stretch")
     with t3:
         rows = []
         for m in METHODS:

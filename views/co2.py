@@ -43,23 +43,19 @@ def render():
     t_explore, t_model, t_pred = st.tabs(["Explore", "Model (held-out)", "Predict a vehicle"])
     with t_explore:
         a, b = st.columns(2)
-        a.plotly_chart(px.histogram(f, x=lab.TARGET, nbins=40, title="CO2 emissions distribution"),
+        a.plotly_chart(px.histogram(f, x=lab.TARGET, nbins=40),
                        width="stretch")
-        b.plotly_chart(px.scatter(f, render_mode="svg", x=lab.ENGINE, y=lab.TARGET, color="Fuel Name", opacity=0.6,
-                                  title="Engine size vs CO2 (colour = fuel)"), width="stretch")
+        b.plotly_chart(px.scatter(f, render_mode="svg", x=lab.ENGINE, y=lab.TARGET, color="Fuel Name", opacity=0.6), width="stretch")
         a, b = st.columns(2)
         by_fuel = f.groupby("Fuel Name")[lab.TARGET].mean().sort_values().reset_index()
-        a.plotly_chart(px.bar(by_fuel, x=lab.TARGET, y="Fuel Name", orientation="h",
-                              title="Mean CO2 by fuel type"), width="stretch")
+        a.plotly_chart(px.bar(by_fuel, x=lab.TARGET, y="Fuel Name", orientation="h"), width="stretch")
         by_cls = f.groupby("Vehicle Class")[lab.TARGET].mean().sort_values().reset_index()
-        b.plotly_chart(px.bar(by_cls, x=lab.TARGET, y="Vehicle Class", orientation="h",
-                              title="Mean CO2 by vehicle class"), width="stretch")
-        st.plotly_chart(px.box(f, x="Cylinders", y=lab.TARGET, title="CO2 by cylinder count"),
+        b.plotly_chart(px.bar(by_cls, x=lab.TARGET, y="Vehicle Class", orientation="h"), width="stretch")
+        st.plotly_chart(px.box(f, x="Cylinders", y=lab.TARGET),
                         width="stretch")
         num = f.select_dtypes("number")
         st.plotly_chart(px.imshow(num.corr().round(2), text_auto=True, aspect="auto",
-                                  color_continuous_scale="RdBu_r", zmin=-1, zmax=1,
-                                  title="Correlation of numeric columns"), width="stretch")
+                                  color_continuous_scale="RdBu_r", zmin=-1, zmax=1), width="stretch")
         st.markdown("**Multicollinearity (VIF) on the full dataset.** The three fuel-consumption columns "
                     "carry the same information (VIF in the hundreds or thousands), so the model keeps only "
                     "the combined L/100 km figure.")
