@@ -7,6 +7,8 @@ from lab.paths import github_link
 
 from .helpers import fake_ipl_raw
 
+RUNTIME = {"ipl", "amazon", "rag", "plates", "sales"}
+
 
 # ----------------------------------------------------------------- catalog
 def test_catalog_files_exist():
@@ -20,7 +22,7 @@ def test_catalog_files_exist():
 
 def test_interactive_cases_have_data_or_runtime_source():
     for c in catalog.CASES:
-        if c.interactive and c.slug != "ipl":
+        if c.interactive and c.slug not in RUNTIME:
             assert c.data_ok, c.slug
 
 

@@ -3,8 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from .paths import (AD_CLICK_TEST_CSV, ADS_CSV, CO2_CSV, COUNTRY_CSV, PROJECTS, SHORTS_CSV,
-                    PLATE_RUNS)
+from .paths import ADS_CSV, CO2_CSV, COUNTRY_CSV, PLATE_RUNS, PROJECTS, SHORTS_CSV
 
 SV = "Street View Privacy Protection System (License Plate Detection & Blurring)"
 
@@ -81,9 +80,9 @@ CASES: list[Case] = [
          extra_files=["Ad_Click_prediciton_test.csv"]),
     Case("amazon", "Amazon Product Recommendation", "Amazon Product Recommendation System",
          "Amazon_Product_Recommendation_System_Industry_CaseStudy_Rijul_Bhardwaj.ipynb",
-         "amazon.csv missing (notebook reads it; Google Drive link in ProblemStatement.md)", False,
+         "amazon.csv not in repo: fetched at runtime from a public Hugging Face mirror (licence unknown)", False,
          "What should an e-commerce site recommend to new and returning users?",
-         "Content-based (TF-IDF), user-item collaborative filtering, hybrid", "Amazon Recommender", False,
+         "Content-based (TF-IDF), user-item collaborative filtering, hybrid", "Amazon Recommender", True,
          approach=[
              "**Section A, cleaning:** types, ratings and prices parsed, duplicates and missing values handled.",
              "**Section B, EDA:** buying patterns, user engagement, and three product-strategy insights.",
@@ -97,9 +96,9 @@ CASES: list[Case] = [
          blocked="`amazon.csv` is not in the repo, so no recommender can be trained or evaluated here.",
          extra_files=["ProblemStatement.md"]),
     Case("rag", "Domain-Specific RAG", "Build a Domain Specific RAG", "Copy_of_RAG_Assignment_Student.ipynb",
-         "Hugging Face dataset m-ric/huggingface_doc, loaded by the notebook (not in repo)", False,
+         "Notebook uses m-ric/huggingface_doc; the app indexes the repo's own 13 PDFs instead", False,
          "Can an assistant answer questions about Hugging Face docs using retrieved context?",
-         "Chunking, BGE-small embeddings, Milvus vector search, LLM generation", "RAG Pipeline", False,
+         "Chunking, BGE-small embeddings, Milvus vector search, LLM generation", "RAG Pipeline", True,
          approach=[
              "**Data:** `m-ric/huggingface_doc` from the Hugging Face Hub.",
              "**Chunking:** overlapping text chunks (chunk size 1,000 in the notebook).",
@@ -113,9 +112,9 @@ CASES: list[Case] = [
                  "than shipped half-working. The student notebook is a template; the completed run is the PDF.",
          extra_files=["RAG_Assignment_Complete.ipynb - Colab.pdf"]),
     Case("sales", "Text Mining (Campaign Text)", "Predicting Sales from Campaign Data  Python  Feature Engineering  EDA",
-         "text_mining.ipynb", "Input .docx not in repo; no metrics produced", False,
+         "text_mining.ipynb", "Input .docx not public; app runs the pipeline on repo PDFs or your upload", False,
          "How do you turn raw campaign text into clean tokens and features?",
-         "Tokenisation, stop-words, stemming/lemmatisation, TF-IDF, word clouds", "Text Mining", False,
+         "Tokenisation, stop-words, stemming/lemmatisation, TF-IDF, word clouds", "Text Mining", True,
          approach=[
              "Reads a Word document with `docx2txt`.",
              "Cleans text (URLs, punctuation, case), tokenises, removes stop-words with NLTK and spaCy.",
@@ -127,9 +126,9 @@ CASES: list[Case] = [
                  "nothing to explore interactively.",
          extra_files=["README.md"]),
     Case("plates", "Street View License Plate Blurring", SV, "main.ipynb",
-         "No images in repo; yolov8s.pt weights and 5 training-run folders (2 with sample images) present",
+         "No images in repo; app uses a CC BY 4.0 Hugging Face test set and a published ONNX detector",
          False, "Can license plates be detected and blurred automatically to protect privacy?",
-         "YOLOv8-S object detection, selective Gaussian blur", "License Plate Blurring", False,
+         "YOLOv8-S object detection, selective Gaussian blur", "License Plate Blurring", True,
          approach=[
              "Converts normalised YOLO boxes to pixel coordinates for OpenCV.",
              "Overlays boxes on raw images as a pre-training annotation check.",

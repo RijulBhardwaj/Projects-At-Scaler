@@ -64,12 +64,12 @@ live. Where a notebook's headline score is misleading, the page says so and show
 | YouTube Shorts Performance | What drives engagement, and is it predictable before publishing? | Engagement tertiles, Logistic/Random Forest | **YouTube Shorts** (interactive) |
 | Ad Targeting Optimization | Which user segments exist and do they differ in CTR? | One-hot + PCA + K-Means (notebook adds an autoencoder) | **Ad Targeting** (interactive) |
 | Hidden Country Segments | Which countries need development aid most? | Scaling, PCA, K-Means, hierarchical, DBSCAN | **Country Segments** (interactive) |
-| IPL Business Case | How do teams, toss and venues shape results; can matches be predicted? | Descriptive analytics, logistic win model | **IPL Analytics** (interactive, data fetched at runtime) |
-| Ad Click Prediction | Will a user click an ad impression? | SMOTE, LR/DT/RF/GBM/XGBoost | Ad Click Prediction (summary; train file missing) |
-| Amazon Product Recommendation | What should be recommended to new and returning users? | Content-based, collaborative, hybrid | Amazon Recommender (summary; `amazon.csv` missing) |
-| Domain-Specific RAG | Can an assistant answer Hugging Face docs questions with retrieved context? | Chunking, BGE embeddings, Milvus, LLM | RAG Pipeline (summary; see limitations) |
-| Street View License Plates | Can plates be detected and blurred automatically? | YOLOv8-S detection + selective blur | License Plate Blurring (summary; images missing) |
-| Text Mining (campaign text) | How is raw campaign text cleaned and vectorised? | NLTK/spaCy preprocessing, TF-IDF | Text Mining (summary; input .docx missing) |
+| IPL Business Case | How do teams, toss and venues shape results; can matches be predicted? | Descriptive analytics, logistic win model | **IPL Analytics** (interactive; match analytics plus in-play win probability from ball-by-ball data) |
+| Ad Click Prediction | Will a user click an ad impression? | SMOTE, LR/DT/RF/GBM/XGBoost | Ad Click Prediction (summary; train file not found publicly) |
+| Amazon Product Recommendation | What should be recommended to new and returning users? | Content-based, collaborative, hybrid | **Amazon Recommender** (interactive; public HF mirror, runtime download) |
+| Domain-Specific RAG | Can an assistant answer Hugging Face docs questions with retrieved context? | Chunking, BGE embeddings, Milvus, LLM | **RAG over the PDFs** (interactive; fastembed + BM25, no Milvus) |
+| Street View License Plates | Can plates be detected and blurred automatically? | YOLOv8-S detection + selective blur | **License Plate Blurring** (interactive; ONNX detector + OCR) |
+| Text Mining (campaign text) | How is raw campaign text cleaned and vectorised? | NLTK/spaCy preprocessing, TF-IDF | **Text Mining** (interactive; repo PDFs or your upload) |
 
 ### How it works
 
@@ -78,9 +78,9 @@ live. Where a notebook's headline score is misleading, the page says so and show
   the home page and the summary pages.
 - Models are trained on first use and cached. Every model page shows a train/test split, and where relevant
   cross-validation on the training split only; model choice never uses the test split.
-- No LLM or API key is used anywhere. The RAG notebook is summarised rather than wired up: a working
-  pipeline needs the full docs dataset, an embedding model, a vector database and an LLM key, which is not
-  small, and a half-working page would be worse than an honest summary.
+- No API key is needed for any analysis. The RAG page retrieves cited passages without one and writes an answer
+  only if you paste your own Anthropic (default `claude-sonnet-5-5`, cheap `claude-haiku-5-5`) or OpenAI key in the
+  sidebar (or set `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` in Streamlit secrets). Keys are never stored.
 
 ### Metrics shown in the app, and what they were measured on
 
@@ -90,7 +90,11 @@ live. Where a notebook's headline score is misleading, the page says so and show
 | YouTube Shorts | Features known before publishing: CV macro-F1 0.30 (Logistic) and 0.28 (Random Forest) against a chance level of 0.33; the notebook's feature set reaches test accuracy 0.93-0.98 | 5-fold CV on 240 Shorts; stratified test split of 60 Shorts (one standard error about 6 points) |
 | Ad Targeting | Silhouette about 0.13 at K=3; held-out CTR lift from targeting the top segment +2.7 points (standard error 1.3) | In-sample for silhouette; 30% held-out users for CTR (7,147 users after de-duplication) |
 | Country Segments | K-Means silhouette 0.33 (K=5, 5 PCA components), hierarchical 0.32 | In-sample (clustering has no held-out set) |
-| IPL | Win model accuracy 46.5%, ROC AUC 0.46 vs 52.1% majority baseline; rolling backtest 46.7% vs 48.8% | Seasons 2023-2024 (144 matches), training on earlier seasons; backtest over 2020-2024 |
+| IPL (pre-match, v1) | Win model accuracy 46.5%, ROC AUC 0.46 vs 52.1% majority baseline; rolling backtest 46.7% vs 48.8% | Seasons 2023-2024 (144 matches), training on earlier seasons; backtest over 2020-2024 |
+| IPL (in-play, v2) | Chasing team win probability: accuracy 81.0%, ROC AUC 0.915, log loss 0.404 vs 53.4% / 0.50 / 0.691 for always predicting the training chase-win rate (scoreboard logistic: 81.0%, 0.917, 0.407; adding momentum and Elo did not help: log loss 0.411). Mid-range probabilities are under-confident in 2024-2026 | 23,814 deliveries from 208 held-out chases in seasons 2024-2026, trained on 969 earlier chases (Cricsheet ball-by-ball) |
+| Amazon (v2) | Leave-one-out Hit@10: content 82.7%, collaborative 79.5%, hybrid 84.0%, popularity 0%; the harder score excluding near-duplicate variants is shown on the page (243 of 600 users) | 600 random reviewers with 2+ products (seed 0); 1,351 products, 9,050 reviewers, 10,604 pairs; no star ratings in the data |
+| RAG (v2) | Document-level hit@5: 100% for BM25, dense and hybrid; MRR@5 0.94 / 0.92 / 0.93 | 17 hand-written questions over 395 chunks of 13 repo PDFs; small and easy, so the modes are not significantly different |
+| License plates (v2) | Detection precision 100%, recall 99.3%, AP@0.5 0.993; OCR exact match 24.5%, label contained in the read 34.0%, character similarity 0.58 | 150 random test images (153 plates) of a CC BY 4.0 set; the detector's own training data is undocumented so detection may be optimistic; OCR labels are partial or noisy |
 
 Two findings worth knowing:
 
@@ -105,9 +109,19 @@ Two findings worth knowing:
   at runtime with a 30 s timeout and caches it in `.cache/`; if the download fails it shows the error and
   offers a file upload. The file is match-level, so there is no ball-by-ball player analytics.
 - The CO2 app drops the high-cardinality `Model` column the notebook keeps (about 2,000 near-unique names).
+- The IPL in-play model ignores DLS-revised targets (not in the data) and drops shortened, tied and abandoned matches.
 - The ad-targeting autoencoder from the notebook is not reproduced (it needs TensorFlow).
-- Summary pages only describe notebooks; none of the missing datasets were recreated.
+- Ad Click Prediction is still a summary page: no public copy of its 463k-row train file was found (the Criteo sets on Hugging Face are a different dataset).
+- Datasets are downloaded at runtime and never committed: the Amazon mirror's licence field is `unknown` (shown on the page), Cricsheet is ODC-By, the plate test set is CC BY 4.0, and the plate detector weights are AGPL-3.0.
+- The repo's `yolov8s.pt` is the generic COCO checkpoint; the plate page uses a published plate detector instead.
 - Small data (300 Shorts, 167 countries) means wide uncertainty; metrics are labelled accordingly.
+
+### Who it's for / business value
+
+- A cricket franchise or media desk: calibrated in-play win probability with a what-if box, instead of a pre-match model that cannot beat a coin flip.
+- A data-privacy engineer: upload street photos, get plates blurred, with measured detector recall.
+- An e-commerce analyst: cold-start and returning-user recommendations with an honest held-out comparison.
+- A student or reviewer: ask questions of the case-study documents and see the cited passages.
 
 ### Run locally
 
@@ -123,13 +137,13 @@ no network or LLM needed).
 ### Deploy (Streamlit Community Cloud)
 
 Create an app on [share.streamlit.io](https://share.streamlit.io) from this repo with main file
-`streamlit_app.py`. Dependencies come from `requirements.txt` (CPU-only). No secrets are needed.
+`streamlit_app.py`. Branch `ccr-89469e25-qxfhkm`, Python 3.13. Dependencies come from `requirements.txt` (CPU-only, ONNX instead of PyTorch) and `packages.txt` (`libgl1` for OpenCV). Optional secrets: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` for the RAG answers. First use of each page downloads its data/models (plates about 70 MB, RAG embedding model 130 MB, Cricsheet 7 MB).
 The first CO2 model training takes about 20 s per variant.
 
 ## Features
 
 - Ten case studies covering regression, classification, clustering, recommenders, RAG and object detection
-- Every result in the gallery below is copied from an executed notebook output; the app section above reports its own, separately labelled metrics
+- Every result in the gallery below is copied from an executed notebook output (labelled as such); the app section above reports its own, separately labelled metrics measured by this repo's code
 
 Project gallery:
 

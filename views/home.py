@@ -30,4 +30,7 @@ def render():
         "on the training split, or in-sample for clustering).\n"
         "- Where a notebook's reported score was inflated by target leakage, the page shows both numbers "
         "(see *YouTube Shorts*).\n"
-        "- Nothing here needs an API key.")
+        "- No API key is needed for any analysis. The RAG page can write answers if you paste your own key; "
+        "retrieval works without one.\n"
+        "- Datasets that are not in the repo (IPL, Cricsheet ball-by-ball, Amazon, plate images) are downloaded at runtime "
+        "from public sources, with their licences shown on each page.")

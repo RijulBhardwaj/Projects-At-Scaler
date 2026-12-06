@@ -43,7 +43,7 @@ def download(url: str = IPL_URL, dest=None, timeout: int = 30):
     dest = dest or CACHE_PATH
     dest.parent.mkdir(parents=True, exist_ok=True)
     try:
-        with urllib.request.urlopen(url, timeout=timeout) as r:  # noqa: S310 (fixed https URL)
+        with urllib.request.urlopen(url, timeout=timeout) as r:  # noqa: S310  # nosec B310 - fixed https URL
             data = r.read()
     except Exception as e:  # network, DNS, HTTP
         raise DataUnavailable(f"Could not download the IPL dataset ({type(e).__name__}: {e}).") from e

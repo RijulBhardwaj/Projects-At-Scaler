@@ -1,7 +1,7 @@
 """Summary page for case studies whose data (or key) is not in the repo."""
 import streamlit as st
 
-from lab.catalog import BY_SLUG, plate_images
+from lab.catalog import plate_images
 from lab.ui import notebook_buttons, page_header
 
 

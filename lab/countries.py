@@ -79,7 +79,7 @@ def tier_names(df: pd.DataFrame, labels: np.ndarray) -> dict[int, str]:
     """Name clusters by mean GDP per capita so labels are comparable across runs."""
     means = df.assign(c=labels)[lambda d: d.c != -1].groupby("c")["gdpp"].mean().sort_values()
     names = {}
-    for rank, (c, g) in enumerate(means.items()):
+    for rank, (c, _) in enumerate(means.items()):
         tag = ("lowest GDP/cap" if rank == 0 else
                "highest GDP/cap" if rank == len(means) - 1 else "mid GDP/cap")
         names[int(c)] = f"Cluster {c} ({tag})"

@@ -2,6 +2,7 @@ import plotly.express as px
 import streamlit as st
 
 from lab import ipl as model
+from lab import winprob
 from lab.ui import insights_box, metric_cards, notebook_buttons, page_header
 
 
@@ -13,6 +14,72 @@ def _load():
 @st.cache_data(show_spinner="Fitting win model and backtest...")
 def _model(df):
     return model.train_win_model(df), model.backtest(df)
+
+
+@st.cache_data(show_spinner="Downloading Cricsheet ball-by-ball data (7 MB, once) and building states...")
+def _states():
+    return winprob.build_states(winprob.load_raw())
+
+
+@st.cache_data(show_spinner="Fitting win-probability models...")
+def _wp(states):
+    return winprob.fit(states)
+
+
+def _inplay():
+    st.markdown(
+        "**In-play win probability for the chasing team**, from ball-by-ball data "
+        "([Cricsheet](https://cricsheet.org), ODC-By licence, downloaded at runtime). Every second-innings delivery is a "
+        "row: runs needed, balls left, wickets lost and run rates. Trained on earlier seasons, scored on the three most "
+        "recent seasons it has never seen.")
+    try:
+        states = _states()
+    except winprob.DataUnavailable as e:
+        st.error(f"{e} Check your network and reload.")
+        return
+    res = _wp(states)
+    best = res.table.iloc[2]
+    base = res.table.iloc[0]
+    metric_cards([("Held-out accuracy (all balls)", f"{best['Accuracy']:.1%}"),
+                  ("Always-chase-rate baseline", f"{base['Accuracy']:.1%}"),
+                  ("ROC AUC", f"{best['ROC AUC']:.3f}"), ("Log loss (baseline 0.69)", f"{best['Log loss']:.3f}")])
+    st.caption(f"Train: {res.n_train_matches} chases before {res.test_seasons[0]}. Test: {res.n_test_matches} chases, "
+               f"{res.n_test_rows:,} deliveries, seasons {res.test_seasons[0]}-{res.test_seasons[1]}. Shortened, tied and "
+               "abandoned matches are excluded; DLS-revised targets are not in the data. This replaces the pre-match "
+               "model above, which could not beat the baseline (46.5% vs 52.1% on its own test set).")
+    st.dataframe(res.table.style.format({"Log loss": "{:.3f}", "Brier": "{:.3f}", "ROC AUC": "{:.3f}",
+                                         "Accuracy": "{:.1%}"}), hide_index=True, width="stretch")
+    st.info("Scoreboard state carries nearly all the signal: adding last-12-balls momentum and team Elo did not improve "
+            "held-out log loss, and the boosted model only edges the plain logistic regression.")
+    st.dataframe(res.by_phase.style.format({c: "{:.3f}" for c in res.by_phase.columns if c != "Phase"}
+                                           | {"Full model accuracy": "{:.1%}", "Scoreboard accuracy": "{:.1%}"}),
+                 hide_index=True, width="stretch")
+    cal = res.calibration
+    fig = px.line(cal, x="Predicted", y="Observed", markers=True, title="Reliability on held-out seasons")
+    fig.add_shape(type="line", x0=0, y0=0, x1=1, y1=1, line_dash="dash")
+    st.plotly_chart(fig, width="stretch")
+    st.caption("Honest caveat: mid-range probabilities are under-confident on 2024-2026 (chasers won more often than "
+               "predicted), consistent with higher-scoring recent seasons that the older training data does not show.")
+    st.subheader("What-if")
+    c = st.columns(4)
+    tgt = c[0].number_input("Target", 80, 300, 180)
+    score = c[1].number_input("Score", 0, 299, 90)
+    ov = c[2].number_input("Overs (e.g. 10.2)", 0.0, 19.5, 10.0, 0.1, format="%.1f")
+    wk = c[3].number_input("Wickets lost", 0, 9, 2)
+    if ov % 1 > 0.55:
+        st.warning("Overs use .1 to .5 for balls.")
+    else:
+        w = winprob.what_if(res, int(tgt), int(score), float(ov), int(wk))
+        st.metric("Chasing team win probability", f"{w['full']:.0%}", help=f"Scoreboard logistic: {w['scoreboard']:.0%}")
+    st.subheader("Replay a held-out match")
+    mids = sorted(res.test_pred.match_id.unique())
+    mid = st.selectbox("Match id", mids, index=len(mids) - 1)
+    m = res.test_pred[res.test_pred.match_id == mid]
+    m = m.assign(Over=m.balls_bowled / 6)
+    fig2 = px.line(m, x="Over", y=["p_full", "p_scoreboard"], title=f"Chasing team win probability, match {mid} "
+                   f"({'chase succeeded' if m.chase_win.iloc[0] else 'chase failed'})")
+    fig2.update_yaxes(range=[0, 1])
+    st.plotly_chart(fig2, width="stretch")
 
 
 def _get_data():
@@ -35,6 +102,10 @@ def _get_data():
 def render():
     page_header("ipl", "Data source: public CSV used by the notebook, downloaded at runtime (not in the repo).")
     notebook_buttons("ipl")
+    top = st.radio("View", ["Match analytics", "In-play win probability (ball-by-ball)"], horizontal=True)
+    if top.startswith("In-play"):
+        _inplay()
+        return
     df = _get_data()
     if df is None:
         return

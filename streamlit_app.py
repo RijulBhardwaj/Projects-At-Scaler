@@ -1,7 +1,7 @@
 """Case Study Lab: multipage hub for the Projects at Scaler case studies."""
 import streamlit as st
 
-from views import ads, co2, countries, home, ipl, shorts, summary
+from views import ads, amazon, co2, countries, home, ipl, plates, rag, shorts, summary, textmining
 
 st.set_page_config(page_title="Case Study Lab", page_icon=":material/science:", layout="wide")
 
@@ -15,12 +15,14 @@ pages = {
         st.Page(countries.render, title="Country Segments", url_path="countries", icon=":material/public:"),
         st.Page(ipl.render, title="IPL Analytics", url_path="ipl", icon=":material/sports_cricket:"),
     ],
+    "Data found and built": [
+        st.Page(amazon.render, title="Amazon Recommender", url_path="amazon", icon=":material/shopping_cart:"),
+        st.Page(rag.render, title="RAG over the PDFs", url_path="rag", icon=":material/menu_book:"),
+        st.Page(plates.render, title="License Plate Blurring", url_path="plates", icon=":material/directions_car:"),
+        st.Page(textmining.render, title="Text Mining", url_path="text-mining", icon=":material/text_fields:"),
+    ],
     "Notebook summaries": [
         st.Page(summary.make("adclick"), title="Ad Click Prediction", url_path="ad-click", icon=":material/description:"),
-        st.Page(summary.make("amazon"), title="Amazon Recommender", url_path="amazon", icon=":material/description:"),
-        st.Page(summary.make("rag"), title="RAG Pipeline", url_path="rag", icon=":material/description:"),
-        st.Page(summary.make("plates"), title="License Plate Blurring", url_path="plates", icon=":material/description:"),
-        st.Page(summary.make("sales"), title="Text Mining", url_path="text-mining", icon=":material/description:"),
     ],
 }
 st.navigation(pages).run()
