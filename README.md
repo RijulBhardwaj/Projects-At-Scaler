@@ -28,8 +28,8 @@
 </p>
 <!-- LIVE_DEMO -->
 <p align="center">
-<a href="https://github.com/RijulBhardwaj/projects-at-scaler/actions/workflows/ci.yml"><img src="https://github.com/RijulBhardwaj/projects-at-scaler/actions/workflows/ci.yml/badge.svg?branch=ccr-89469e25-qxfhkm" alt="CI"></a>
-<a href="https://share.streamlit.io/deploy?repository=RijulBhardwaj/projects-at-scaler&branch=ccr-89469e25-qxfhkm&mainModule=streamlit_app.py"><img src="https://static.streamlit.io/badges/streamlit_badge_black_white.svg" alt="Deploy to Streamlit"></a>
+<a href="https://github.com/RijulBhardwaj/projects-at-scaler/actions/workflows/ci.yml"><img src="https://github.com/RijulBhardwaj/projects-at-scaler/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+<a href="https://share.streamlit.io/deploy?repository=RijulBhardwaj/projects-at-scaler&branch=main&mainModule=streamlit_app.py"><img src="https://static.streamlit.io/badges/streamlit_badge_black_white.svg" alt="Deploy to Streamlit"></a>
 </p>
 
 <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&color=22C55E&background=0D1117&width=600&center=true&vCenter=true&lines=jupyter+lab" alt="Animated terminal line typing: jupyter lab">
@@ -156,7 +156,7 @@ The suite combines logic tests (`tests/test_logic.py`, `tests/test_v2.py`) with 
 
 ### Deploy (Streamlit Community Cloud)
 
-One tap: [Deploy to Streamlit](https://share.streamlit.io/deploy?repository=RijulBhardwaj/projects-at-scaler&branch=ccr-89469e25-qxfhkm&mainModule=streamlit_app.py). Main file `streamlit_app.py`, branch `ccr-89469e25-qxfhkm`, Python 3.13. Dependencies come from `requirements.txt` (CPU-only, ONNX instead of PyTorch) and `packages.txt` (`libgl1` for OpenCV). Optional secrets: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` (RAG answers only). First use of each page downloads its data or models (plates about 70 MB, RAG embedding model 130 MB, Cricsheet 7 MB), and the first CO2 model training takes about 20 s per variant.
+One tap: [Deploy to Streamlit](https://share.streamlit.io/deploy?repository=RijulBhardwaj/projects-at-scaler&branch=main&mainModule=streamlit_app.py). Main file `streamlit_app.py`, branch `main`, Python 3.13. Dependencies come from `requirements.txt` (CPU-only, ONNX instead of PyTorch) and `packages.txt` (`libgl1` for OpenCV). Optional secrets: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` (RAG answers only). First use of each page downloads its data or models (plates about 70 MB, RAG embedding model 130 MB, Cricsheet 7 MB), and the first CO2 model training takes about 20 s per variant.
 
 ## Results
 
