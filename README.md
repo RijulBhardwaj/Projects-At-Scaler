@@ -42,47 +42,37 @@
 
 </div>
 
-## 📰 News
+**Projects at Scaler** collects ten coursework case studies (Jupyter notebooks and PDF exports) and a **Case Study Lab**, a multipage Streamlit app that turns them into something you can explore, test and compare. Where a notebook's headline score is misleading, the app says so and shows a corrected, held-out number.
 
-**Live app:** [https://rijulbhardwaj-projects-at-scaler-streamlit-app-ccr-89469-x2bld2.streamlit.app/](https://rijulbhardwaj-projects-at-scaler-streamlit-app-ccr-89469-x2bld2.streamlit.app/)
+**Live app:** [rijulbhardwaj-projects-at-scaler-streamlit-app-ccr-89469-x2bld2.streamlit.app](https://rijulbhardwaj-projects-at-scaler-streamlit-app-ccr-89469-x2bld2.streamlit.app/)
 
-- **2026-12-03**: Illustrated README: mascot, comic strip and badge grid.
-- **2026-12-03**: README with per-project results, requirements and gitignore (PR #1).
-- **2026-06-30**: README updates.
-- **2026-03-05**: Street View Privacy Protection case study added; large run artifacts removed.
-- **2025-12-04**: Repository created with the first case-study uploads.
+> These are coursework case studies. Problem statements and datasets belong to Scaler; they are shared as learning work, not production systems.
 
+## Features
 
-> These are coursework case studies. Problem statements and datasets belong to Scaler; they are shared here as learning work, not production systems.
+- **Ten case studies** across regression, classification, clustering, recommenders, RAG and object detection, each with an executed notebook or an honest status note.
+- **Interactive Case Study Lab** with a page per case study: filter the data, view the key charts, check held-out model metrics and read insights computed live.
+- **Honest evaluation.** Every model page shows a train/test split and, where relevant, cross-validation on the training split only; model choice never touches the test split.
+- **Leakage and duplicate checks.** The YouTube Shorts and Ad Targeting pages expose problems in the original notebooks (see Key findings below).
+- **IPL in-play win probability** from ball-by-ball data, with a what-if box.
+- **Hybrid RAG over the case-study PDFs** (BM25 plus dense retrieval) with cited passages; an answer is written only if you paste your own Anthropic or OpenAI key.
+- **License-plate blurring** with an ONNX detector and OCR: upload street photos and download blurred output.
+- **No API key needed** for any analysis; keys are never stored.
 
-## Case Study Lab (Streamlit app)
+## Use cases
+
+- **Cricket franchise or media desk:** calibrated in-play win probability with a what-if box, instead of a pre-match model that cannot beat a coin flip.
+- **Data-privacy engineer:** upload street photos, get plates blurred, with measured detector recall.
+- **E-commerce analyst:** cold-start and returning-user recommendations with an honest held-out comparison.
+- **Student or reviewer:** ask questions of the case-study documents and see the cited passages; check which notebook scores survive a leakage audit.
+
+## Case Study Lab
 
 | Home | CO2 model (held-out) |
 |---|---|
 | ![Home](docs/screenshots/home.png) | ![CO2 model tab](docs/screenshots/co2-model.png) |
 | **Country segments** | **YouTube Shorts (leakage check)** |
 | ![Country segments](docs/screenshots/countries.png) | ![Shorts model tab](docs/screenshots/shorts-model.png) |
-
-### Quick start
-
-```bash
-pip install -r requirements.txt
-streamlit run streamlit_app.py
-pip install -r requirements-dev.txt && pytest
-```
-
-### Deploy
-
-One tap: [Deploy to Streamlit](https://share.streamlit.io/deploy?repository=RijulBhardwaj/projects-at-scaler&branch=ccr-89469e25-qxfhkm&mainModule=streamlit_app.py) (main file `streamlit_app.py`, Python 3.13, `packages.txt` installs `libgl1`). Optional secrets: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` (RAG answers only).
-
-### Tests
-
-`pytest` runs 50 tests (logic tests plus an `AppTest` smoke test per page; no network or LLM needed), all passing locally; `ruff check .` is clean. CI runs both on every push and pull request.
-
-**Problem.** The repo holds ten coursework case studies as notebooks and PDFs, which are hard to explore
-and easy to over-trust. **Case Study Lab** turns them into one multipage hub for analysts, students and
-reviewers: filter the data, see the key charts, check held-out model metrics and read insights computed
-live. Where a notebook's headline score is misleading, the page says so and shows a corrected number.
 
 ### Case study index
 
@@ -99,7 +89,30 @@ live. Where a notebook's headline score is misleading, the page says so and show
 | Street View License Plates | Can plates be detected and blurred automatically? | YOLOv8-S detection + selective blur | **License Plate Blurring** (interactive; ONNX detector + OCR) |
 | Text Mining (campaign text) | How is raw campaign text cleaned and vectorised? | NLTK/spaCy preprocessing, TF-IDF | **Text Mining** (interactive; repo PDFs or your upload) |
 
-### How it works
+## Architecture
+
+The shared workflow behind every case study:
+
+```mermaid
+flowchart LR
+  A["Problem statement and dataset"] --> B["Cleaning and EDA"]
+  B --> C["Feature engineering"]
+  C --> D["Model selection with CV"]
+  D --> E["Evaluation on held-out data"]
+  E --> F["Business recommendations"]
+```
+
+How the app is wired:
+
+```mermaid
+flowchart LR
+  S["streamlit_app.py (st.navigation)"] --> V["views/ page UIs"]
+  V --> LAB["lab/ logic: loading, filters, insights, models"]
+  LAB --> CAT["lab/catalog.py inventory"]
+  CAT --> V
+```
+
+### Design notes
 
 - `streamlit_app.py` is a thin entry point (`st.navigation`). `views/` holds the page UIs and `lab/` holds
   the importable logic (loading, filters, insights, models). `lab/catalog.py` is the inventory that drives
@@ -110,7 +123,44 @@ live. Where a notebook's headline score is misleading, the page says so and show
   only if you paste your own Anthropic (default `claude-sonnet-5-5`, cheap `claude-haiku-5-5`) or OpenAI key in the
   sidebar (or set `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` in Streamlit secrets). Keys are never stored.
 
-### Metrics
+## Quickstart
+
+### Run the app
+
+```bash
+git clone https://github.com/RijulBhardwaj/Projects-At-Scaler.git
+cd Projects-At-Scaler
+python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+### Run the notebooks
+
+```bash
+pip install -r requirements-notebooks.txt
+jupyter lab
+```
+
+Open any notebook under `Projects at Scaler/`. The notebooks were written for Google Colab and read CSVs via `files.upload()` or a path; point the path at the CSV in the same folder when running locally.
+
+### Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest -m "not network"
+ruff check .
+```
+
+The suite combines logic tests (`tests/test_logic.py`, `tests/test_v2.py`) with an `AppTest` smoke test per page (`tests/test_pages.py`); no network or LLM is needed. CI (`.github/workflows/ci.yml`) runs `ruff`, `pytest -m "not network"` and a `bandit` scan on every push and pull request.
+
+### Deploy (Streamlit Community Cloud)
+
+One tap: [Deploy to Streamlit](https://share.streamlit.io/deploy?repository=RijulBhardwaj/projects-at-scaler&branch=ccr-89469e25-qxfhkm&mainModule=streamlit_app.py). Main file `streamlit_app.py`, branch `ccr-89469e25-qxfhkm`, Python 3.13. Dependencies come from `requirements.txt` (CPU-only, ONNX instead of PyTorch) and `packages.txt` (`libgl1` for OpenCV). Optional secrets: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` (RAG answers only). First use of each page downloads its data or models (plates about 70 MB, RAG embedding model 130 MB, Cricsheet 7 MB), and the first CO2 model training takes about 20 s per variant.
+
+## Results
+
+Metrics below are measured by this repo's own code in the app, on held-out data unless stated; the notebook results further down are copied from executed notebook outputs.
 
 | Page | Metric | Measured on |
 |---|---|---|
@@ -124,56 +174,14 @@ live. Where a notebook's headline score is misleading, the page says so and show
 | RAG (v2) | Document-level hit@5: 100% for BM25, dense and hybrid; MRR@5 0.94 / 0.92 / 0.93 | 17 hand-written questions over 395 chunks of 13 repo PDFs; small and easy, so the modes are not significantly different |
 | License plates (v2) | Detection precision 100%, recall 99.3%, AP@0.5 0.993; OCR exact match 24.5%, label contained in the read 34.0%, character similarity 0.58 | 150 random test images (153 plates) of a CC BY 4.0 set; the detector's own training data is undocumented so detection may be optimistic; OCR labels are partial or noisy |
 
-Two findings worth knowing:
+### Key findings
 
 - **YouTube Shorts leakage.** The notebook's 0.95 accuracy uses likes, comments, shares and views as
   features, while the target is defined from exactly those columns. Without them the model is at chance.
 - **Ad CTR is inflated by duplicates.** 2,853 of the 10,000 ad rows are exact duplicates and skew toward
   clicks; the app removes them (CTR 51.0% instead of 65%).
 
-### Limitations
-
-- The IPL CSV is not in the repo (the notebook downloads it from a public URL). The page downloads it once
-  at runtime with a 30 s timeout and caches it in `.cache/`; if the download fails it shows the error and
-  offers a file upload. The file is match-level, so there is no ball-by-ball player analytics.
-- The CO2 app drops the high-cardinality `Model` column the notebook keeps (about 2,000 near-unique names).
-- The IPL in-play model ignores DLS-revised targets (not in the data) and drops shortened, tied and abandoned matches.
-- The ad-targeting autoencoder from the notebook is not reproduced (it needs TensorFlow).
-- Ad Click Prediction is still a summary page: no public copy of its 463k-row train file was found (the Criteo sets on Hugging Face are a different dataset).
-- Datasets are downloaded at runtime and never committed: the Amazon mirror's licence field is `unknown` (shown on the page), Cricsheet is ODC-By, the plate test set is CC BY 4.0, and the plate detector weights are AGPL-3.0.
-- The repo's `yolov8s.pt` is the generic COCO checkpoint; the plate page uses a published plate detector instead.
-- Small data (300 Shorts, 167 countries) means wide uncertainty; metrics are labelled accordingly.
-
-### Who it's for / business value
-
-- A cricket franchise or media desk: calibrated in-play win probability with a what-if box, instead of a pre-match model that cannot beat a coin flip.
-- A data-privacy engineer: upload street photos, get plates blurred, with measured detector recall.
-- An e-commerce analyst: cold-start and returning-user recommendations with an honest held-out comparison.
-- A student or reviewer: ask questions of the case-study documents and see the cited passages.
-
-### Run locally (details)
-
-```bash
-python -m venv .venv && source .venv/bin/activate     # Python 3.13
-pip install -r requirements.txt
-streamlit run streamlit_app.py
-```
-
-Tests: `pip install -r requirements-dev.txt && pytest` (logic tests plus an `AppTest` smoke test per page;
-no network or LLM needed).
-
-### Deploy (Streamlit Community Cloud)
-
-Create an app on [share.streamlit.io](https://share.streamlit.io) from this repo with main file
-`streamlit_app.py`. Branch `ccr-89469e25-qxfhkm`, Python 3.13. Dependencies come from `requirements.txt` (CPU-only, ONNX instead of PyTorch) and `packages.txt` (`libgl1` for OpenCV). Optional secrets: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` for the RAG answers. First use of each page downloads its data/models (plates about 70 MB, RAG embedding model 130 MB, Cricsheet 7 MB).
-The first CO2 model training takes about 20 s per variant.
-
-## Features
-
-- Ten case studies covering regression, classification, clustering, recommenders, RAG and object detection
-- Every result in the gallery below is copied from an executed notebook output (labelled as such); the app section above reports its own, separately labelled metrics measured by this repo's code
-
-Project gallery:
+### Notebook results
 
 Each project lives in `Projects at Scaler/<name>/`. Results below are copied from the executed notebook outputs.
 
@@ -192,45 +200,38 @@ Each project lives in `Projects at Scaler/<name>/`. Results below are copied fro
 
 Colab badges open the notebook on GitHub; most notebooks ask you to upload the CSV from the same folder (`files.upload()`).
 
-## Architecture
+### Limitations and known gaps
 
-Shared workflow across the case studies:
+- The IPL CSV is not in the repo (the notebook downloads it from a public URL). The page downloads it once
+  at runtime with a 30 s timeout and caches it in `.cache/`; if the download fails it shows the error and
+  offers a file upload. The file is match-level, so there is no ball-by-ball player analytics.
+- The CO2 app drops the high-cardinality `Model` column the notebook keeps (about 2,000 near-unique names).
+- The IPL in-play model ignores DLS-revised targets (not in the data) and drops shortened, tied and abandoned matches.
+- The ad-targeting autoencoder from the notebook is not reproduced (it needs TensorFlow).
+- Ad Click Prediction is still a summary page: no public copy of its 463k-row train file was found (the Criteo sets on Hugging Face are a different dataset).
+- Datasets are downloaded at runtime and never committed: the Amazon mirror's licence field is `unknown` (shown on the page), Cricsheet is ODC-By, the plate test set is CC BY 4.0, and the plate detector weights are AGPL-3.0.
+- The `yolov8s.pt` under `Projects at Scaler/Street View Privacy Protection System (License Plate Detection & Blurring)/` is the generic COCO checkpoint; the plate page uses a published plate detector instead.
+- Small data (300 Shorts, 167 countries) means wide uncertainty; metrics are labelled accordingly.
+- Ad Click Prediction: the notebook is missing (only data and a PDF export).
+- Build a Domain Specific RAG: the committed notebook is the unfilled student template.
+- Street View project: absolute Windows paths in the notebook and training args; image dataset not included.
 
-```mermaid
-flowchart LR
-  A[Problem statement + dataset] --> B[Cleaning and EDA]
-  B --> C[Feature engineering]
-  C --> D[Model selection with CV]
-  D --> E[Evaluation on held-out data]
-  E --> F[Business recommendations]
+## Project structure
+
+```text
+streamlit_app.py       Streamlit entry point (st.navigation)
+views/                 One module per app page
+lab/                   Importable logic: loaders, filters, models, catalog
+tests/                 Logic tests and per-page AppTest smoke tests
+docs/                  Screenshots and DECISIONS.md (v2 research and decisions)
+assets/                README mascot, banner and story images
+Projects at Scaler/    The ten case-study notebooks, data and PDFs
+.github/workflows/     CI (ruff, pytest, bandit)
 ```
-
-## Results
-
-See the "Key result" column in the gallery above; nothing is reported that is not in a notebook output.
 
 ## Tech stack
 
 Streamlit and Plotly (app); pandas, NumPy, scikit-learn, XGBoost, LightGBM, statsmodels, TensorFlow/Keras, yellowbrick, mlxtend, NLTK, spaCy, sentence-transformers, Milvus, Ultralytics YOLOv8, matplotlib, seaborn.
-
-## Quickstart (notebooks)
-
-```bash
-git clone https://github.com/RijulBhardwaj/Projects-At-Scaler.git
-cd Projects-At-Scaler
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements-notebooks.txt
-jupyter lab
-```
-
-Open any notebook under `Projects at Scaler/`. The notebooks were written for Google Colab and read CSVs via `files.upload()` or a path; adjust the path to the CSV in the same folder when running locally. To run the app instead, see "Run locally" above.
-
-## Known gaps
-
-- Ad Click Prediction: notebook missing (only data and a PDF export).
-- Build a Domain Specific RAG: the committed notebook is the unfilled student template.
-- Street View project: absolute Windows paths in the notebook and training args; image dataset not included.
-- No licence file yet.
 
 ## Roadmap
 
@@ -238,6 +239,6 @@ Open any notebook under `Projects at Scaler/`. The notebooks were written for Go
 - Parameterise dataset paths so notebooks run locally without edits
 - Record mAP for the YOLOv8s model
 
-## Data & licences
+## Data and licences
 
-Datasets are downloaded at runtime and never committed (see Limitations for per-source licences). Problem statements and datasets belong to Scaler. Code has no licence file yet.
+Datasets are downloaded at runtime and never committed (see Limitations for per-source licences). Problem statements and datasets belong to Scaler. The repository has no licence file yet.
