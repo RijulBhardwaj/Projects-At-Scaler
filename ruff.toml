@@ -1,0 +1,7 @@
+line-length = 110
+extend-exclude = ["Projects at Scaler"]
+
+[lint]
+select = ["E", "F", "I", "B", "UP"]
+# E501: long UI prose strings; B905: zip() over equal-length sequences throughout.
+ignore = ["E501", "B905"]
