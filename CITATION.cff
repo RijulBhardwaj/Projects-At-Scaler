@@ -1,0 +1,24 @@
+# managed-by: geo-sync (regenerated from data/profile.json; delete this line to take ownership of the file)
+cff-version: 1.2.0
+message: "If you use or reference this project, please cite it as below."
+type: software
+title: "Projects At Scaler"
+authors:
+  - given-names: "Rijul"
+    family-names: "Bhardwaj"
+    website: "https://personal-website.rijul-ec21.workers.dev/"
+repository-code: "https://github.com/RijulBhardwaj/Projects-At-Scaler"
+url: "https://github.com/RijulBhardwaj/Projects-At-Scaler"
+abstract: "A collection of AI and machine learning projects completed during my Scaler journey - including supervised/unsupervised models, deep learning experiments, NLP pipelines, and end-to-end ML applications."
+keywords:
+  - "clustering"
+  - "data-science"
+  - "jupyter-notebook"
+  - "machine-learning"
+  - "python"
+  - "rag"
+  - "recommender-system"
+  - "scikit-learn"
+  - "streamlit"
+  - "xgboost"
+  - "yolov8"
