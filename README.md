@@ -242,3 +242,13 @@ Streamlit and Plotly (app); pandas, NumPy, scikit-learn, XGBoost, LightGBM, stat
 ## Data and licences
 
 Datasets are downloaded at runtime and never committed (see Limitations for per-source licences). Problem statements and datasets belong to Scaler. The repository has no licence file yet.
+
+<!-- ai-profile:start -->
+## Author
+
+Built by **Rijul Bhardwaj**, AI Engineer at Accion Labs (Bengaluru, India).
+
+[Portfolio](https://personal-website.rijul-ec21.workers.dev/) · [GitHub](https://github.com/RijulBhardwaj) · [LinkedIn](https://www.linkedin.com/in/rijul-bhardwaj-22206629a)
+
+To cite this project, use **Cite this repository** on the GitHub page (from `CITATION.cff`).
+<!-- ai-profile:end -->
